@@ -21,7 +21,14 @@ public class Music_on : MonoBehaviour, IPointerClickHandler
     {
         if (myname == "play")
         {
-
+            if (GameManager.Instance.bgmPlay)
+            {
+                MusicManager.Instance.MusicStop();
+            }
+            else
+            {
+                MusicManager.Instance.MusicPlay();
+            }
         }
         else if (myname == "back" || myname == "next")
         {
@@ -40,5 +47,7 @@ public class Music_on : MonoBehaviour, IPointerClickHandler
 
             MusicManager.Instance.MusicChange(GameManager.Instance.bgmNum);
         }
+        PlayerPrefs.SetInt("BGMnum", GameManager.Instance.bgmNum);
+        PlayerPrefs.SetFloat("BGMvol", GameManager.Instance.slider_bgmVol.value);
     }
 }

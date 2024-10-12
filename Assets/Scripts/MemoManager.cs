@@ -25,7 +25,7 @@ public class MemoManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //memos[0] = InputFields[0].text;
-
+        //memos[i] = InputFields[i].text;
+        //PlayerPrefs.SetString("text"+i, memos[i]);
     }
 }

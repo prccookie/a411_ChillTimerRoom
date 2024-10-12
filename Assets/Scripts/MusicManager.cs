@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class MusicManager : SingletonMonoBehaviour<MusicManager>
 {
-    private bool _bgm = true;//trueのとき音が出る
+    //private bool _bgm = true;//trueのとき音が出る
 
     private GameObject[] bgm = new GameObject[10];
     private AudioSource audioSource = null;
@@ -19,24 +19,31 @@ public class MusicManager : SingletonMonoBehaviour<MusicManager>
         }
         
         audioSource  = bgm[GameManager.Instance.bgmNum].GetComponent<AudioSource>();
-        if (_bgm)
+        audioSource.volume = GameManager.Instance.slider_bgmVol.value;
+        if (GameManager.Instance.bgmPlay)
             audioSource.Play();
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        audioSource.volume = GameManager.Instance.slider_bgmVol.value;
     }
     public void MusicChange(int n)
     {
         audioSource.Stop();
         audioSource = bgm[n].GetComponent<AudioSource>();
-        if (_bgm)
+        if (GameManager.Instance.bgmPlay)
             audioSource.Play();
     }
     public void MusicStop()
     {
         audioSource.Stop();
+        GameManager.Instance.bgmPlay = false;
+    }
+    public void MusicPlay()
+    {
+        audioSource.Play();
+        GameManager.Instance.bgmPlay = true;
     }
 }

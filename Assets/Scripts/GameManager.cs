@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 public class GameManager : SingletonMonoBehaviour<GameManager>
 {
-    [SerializeField]
+    [System.NonSerialized]
     public float timer01;
     //private GameObject TextCharge;
     [SerializeField]
@@ -22,7 +22,16 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     public int sex;//性別 0:タイトル画面、1:boy、2:girl
     public int action;//作業
 
-    public int bgmNum;
+    [System.NonSerialized]
+    public int bgmNum;//BGM番号
+    public Slider slider_bgmVol;//BGM音量
+    [System.NonSerialized]
+    public bool bgmPlay = true;//BGM再生中
+
+    public GameObject mainpage;//メイン画面
+    public GameObject calepage;//予定表画面
+    public GameObject helppage;//遊び方画面
+
     /*
     public int life;
     public int score;
@@ -99,12 +108,13 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     //public float Ads_Timer;//動画広告用タイマー、600(10分)で広告再生
 
     // Start is called before the first frame update
-    void Start()
+    void Awake()
     {
         Application.targetFrameRate = 30; // 30fpsに設定
         
         score = PlayerPrefs.GetInt("SCORE", 0);
         bgmNum = PlayerPrefs.GetInt("BGMnum", 0);
+        slider_bgmVol.value = PlayerPrefs.GetFloat("BGMvol", 0.6f);
         /*
         TXScore = TextScore.GetComponent<TextMeshProUGUI>();
         TXLife = TextLife.GetComponent<TextMeshProUGUI>();
