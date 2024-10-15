@@ -34,5 +34,6 @@ public class ChangeRoom : MonoBehaviour, IPointerClickHandler
         {
             GameManager.Instance.helppage.SetActive(true);
         }
+        GameManager.Instance.memosave();
     }
 }

@@ -9,14 +9,13 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
 {
     [System.NonSerialized]
     public float timer01;
-    //private GameObject TextCharge;
+    private int timer01m;
+    private int timer01s;
     [SerializeField]
     private TextMeshProUGUI TXTimer01;
     public Slider slider_timer01;
     public bool timer01_on;
     public int score;
-    public string memo_0;
-    public TMP_InputField InputField_0;
 
     public bool nightTime;//背景用bool変数、trueだと夜にする
     public int sex;//性別 0:タイトル画面、1:boy、2:girl
@@ -27,6 +26,8 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     public Slider slider_bgmVol;//BGM音量
     [System.NonSerialized]
     public bool bgmPlay = true;//BGM再生中
+
+    public string[] memos = new string[8];//予定表入力内容
 
     public GameObject mainpage;//メイン画面
     public GameObject calepage;//予定表画面
@@ -115,6 +116,11 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         score = PlayerPrefs.GetInt("SCORE", 0);
         bgmNum = PlayerPrefs.GetInt("BGMnum", 0);
         slider_bgmVol.value = PlayerPrefs.GetFloat("BGMvol", 0.6f);
+
+        for (int i = 0; i < memos.Length; i++)
+        {
+            memos[i] = PlayerPrefs.GetString("text" + i, "No" + i);
+        }
         /*
         TXScore = TextScore.GetComponent<TextMeshProUGUI>();
         TXLife = TextLife.GetComponent<TextMeshProUGUI>();
@@ -133,6 +139,8 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     void Update()
     {
         TXTimer01.text = string.Format("{0:00.00}", timer01);
+        timer01m = (int)(timer01 / 60);
+        timer01s = (int)(timer01 % 60);
         if (timer01_on )
         {
             slider_timer01.value = timer01;
@@ -142,6 +150,7 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
                 timer01 = 0;
                 timer01_on = false;
                 score++;
+                score = Mathf.Clamp(score, 0, 69);
                 PlayerPrefs.SetInt("SCORE", score);
             }
         }
@@ -199,6 +208,16 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
             }
         }
         */
+    }
+    //予定表の内容を記録
+    public void memosave()
+    {
+        for (int i = 0; i < memos.Length; i++)
+        {
+            PlayerPrefs.SetString("text"+i, memos[i]);
+        }
+        PlayerPrefs.SetInt("BGMnum", bgmNum);
+        PlayerPrefs.SetFloat("BGMvol", slider_bgmVol.value);
     }
     /*
     //タイトル画面でStartを選択したとき

@@ -17,7 +17,10 @@ public class Timer_on : MonoBehaviour, IPointerClickHandler, IPointerDownHandler
     // Update is called once per frame
     void Update()
     {
-        
+        if (myname == "Hand_Timer01")
+        {
+            this.transform.rotation = Quaternion.Euler(0, 0, GameManager.Instance.timer01 * -6);
+        }
     }
     public void OnPointerClick(PointerEventData pointerData)
     {
