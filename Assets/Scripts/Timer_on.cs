@@ -26,7 +26,7 @@ public class Timer_on : MonoBehaviour, IPointerClickHandler, IPointerDownHandler
     {
         if (myname == "Button_Timer01")
         {
-            if (!GameManager.Instance.timer01_on && GameManager.Instance.timer01 > 0)
+            if (!GameManager.Instance.timer01_on && GameManager.Instance.timer01r > 0)
                 GameManager.Instance.timer01_on = true;
             else if (GameManager.Instance.timer01_on)
                 GameManager.Instance.timer01_on = false;
@@ -34,7 +34,10 @@ public class Timer_on : MonoBehaviour, IPointerClickHandler, IPointerDownHandler
         if (myname == "Slider_Timer01")
         {
             if (!GameManager.Instance.timer01_on)
+            { 
                 GameManager.Instance.timer01 = GameManager.Instance.slider_timer01.value;
+                GameManager.Instance.timer01r = GameManager.Instance.timer01 * 60;
+            }
         }
         /*
         if (GameManager.Instance.GamePlay == 1)
@@ -77,7 +80,10 @@ public class Timer_on : MonoBehaviour, IPointerClickHandler, IPointerDownHandler
         if (myname == "Slider_Timer01")
         {
             if (!GameManager.Instance.timer01_on)
+            {
                 GameManager.Instance.timer01 = GameManager.Instance.slider_timer01.value;
+                GameManager.Instance.timer01r = GameManager.Instance.timer01 * 60;
+            }
         }
     }
     public void OnDrag(PointerEventData eventData)
@@ -85,7 +91,10 @@ public class Timer_on : MonoBehaviour, IPointerClickHandler, IPointerDownHandler
         if (myname == "Slider_Timer01")
         {
             if (!GameManager.Instance.timer01_on)
+            {
                 GameManager.Instance.timer01 = GameManager.Instance.slider_timer01.value;
+                GameManager.Instance.timer01r = GameManager.Instance.timer01 * 60;
+            }
         }
     }
 }

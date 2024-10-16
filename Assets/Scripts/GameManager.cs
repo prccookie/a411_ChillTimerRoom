@@ -8,9 +8,10 @@ using UnityEngine.UI;
 public class GameManager : SingletonMonoBehaviour<GameManager>
 {
     [System.NonSerialized]
-    public float timer01;
-    private int timer01m;
-    private int timer01s;
+    public float timer01;//スライダーと対応するタイマー、分単位
+    public float timer01r;//内部データのタイマー、秒単位
+    private int timer01m;//表示用タイマー、timer01rの分部分
+    private int timer01s;//表示用タイマー、timer01rの秒部分
     [SerializeField]
     private TextMeshProUGUI TXTimer01;
     public Slider slider_timer01;
@@ -138,19 +139,24 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     // Update is called once per frame
     void Update()
     {
-        TXTimer01.text = string.Format("{0:00.00}", timer01);
-        timer01m = (int)(timer01 / 60);
-        timer01s = (int)(timer01 % 60);
+        //TXTimer01.text = string.Format("{0:00.00}", timer01);
+        timer01m = (int)(timer01r / 60);
+        timer01s = (int)(timer01r % 60);
+        //timer01m = (int)(timer01);
+        //timer01s = (int)((timer01 - timer01m) * 60);
+        TXTimer01.text = string.Format("{0:00}:{1:00}", timer01m, timer01s);
         if (timer01_on )
         {
+            //timer01 -= Time.deltaTime / 60;
+            timer01r -= Time.deltaTime;
+            timer01 = timer01r / 60;
             slider_timer01.value = timer01;
-            timer01 -= Time.deltaTime;
-            if (timer01 <= 0) 
+            if (timer01r <= 0) 
             {
-                timer01 = 0;
+                timer01r = 0;
                 timer01_on = false;
                 score++;
-                score = Mathf.Clamp(score, 0, 69);
+                score = Mathf.Clamp(score, 0, 89);
                 PlayerPrefs.SetInt("SCORE", score);
             }
         }
