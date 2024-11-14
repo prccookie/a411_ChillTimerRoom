@@ -8,10 +8,15 @@ public class Timer_on : MonoBehaviour, IPointerClickHandler, IPointerDownHandler
 {
     private string myname;
     private Slider slider;
+    private Image myimage;
     // Start is called before the first frame update
     void Start()
     {
         myname = this.gameObject.name;
+        if (myname == "Clock_Timer01")
+        {
+            myimage = GetComponent<Image>();
+        }
     }
 
     // Update is called once per frame
@@ -20,6 +25,10 @@ public class Timer_on : MonoBehaviour, IPointerClickHandler, IPointerDownHandler
         if (myname == "Hand_Timer01")
         {
             this.transform.rotation = Quaternion.Euler(0, 0, GameManager.Instance.timer01 * -6);
+        }
+        if (myname == "Clock_Timer01")
+        {
+            myimage.fillAmount =GameManager.Instance.timer01 / 60;
         }
     }
     public void OnPointerClick(PointerEventData pointerData)
@@ -39,41 +48,6 @@ public class Timer_on : MonoBehaviour, IPointerClickHandler, IPointerDownHandler
                 GameManager.Instance.timer01r = GameManager.Instance.timer01 * 60;
             }
         }
-        /*
-        if (GameManager.Instance.GamePlay == 1)
-        {
-            if (myname == "pause")
-            {
-                GameManager.Instance.pause();
-            }
-        }
-        if (GameManager.Instance.GamePlay == 2)
-        {
-            if (myname == "pause_off")
-            {
-                GameManager.Instance.pause_off();
-            }
-            if (myname == "ReturnTitle")
-            {
-                GameManager.Instance.returntitle();
-            }
-            if (myname == "Replay")
-            {
-                GameManager.Instance.replay();
-            }
-        }
-        if (GameManager.Instance.GamePlay == 3)
-        {
-            if (myname == "ReturnTitle")
-            {
-                GameManager.Instance.returntitle();
-            }
-            if (myname == "Replay")
-            {
-                GameManager.Instance.replay();
-            }
-        }
-        */
     }
     public void OnPointerDown(PointerEventData eventData)
     {

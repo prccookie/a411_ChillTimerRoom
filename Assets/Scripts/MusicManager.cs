@@ -28,6 +28,10 @@ public class MusicManager : SingletonMonoBehaviour<MusicManager>
     void Update()
     {
         audioSource.volume = GameManager.Instance.slider_bgmVol.value;
+        audioSource.loop = GameManager.Instance.bgmloop;
+        GameManager.Instance.bgmisplaying = audioSource.isPlaying;
+        GameManager.Instance.bgmTime = audioSource.time;
+        GameManager.Instance.bgmLength = audioSource.clip.length;
     }
     public void MusicChange(int n)
     {
@@ -39,6 +43,11 @@ public class MusicManager : SingletonMonoBehaviour<MusicManager>
     public void MusicStop()
     {
         audioSource.Stop();
+        GameManager.Instance.bgmPlay = false;
+    }
+    public void MusicPause()
+    {
+        audioSource.Pause();
         GameManager.Instance.bgmPlay = false;
     }
     public void MusicPlay()

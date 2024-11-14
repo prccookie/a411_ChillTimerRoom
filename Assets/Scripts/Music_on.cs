@@ -23,7 +23,7 @@ public class Music_on : MonoBehaviour, IPointerClickHandler
         {
             if (GameManager.Instance.bgmPlay)
             {
-                MusicManager.Instance.MusicStop();
+                MusicManager.Instance.MusicPause();
             }
             else
             {
