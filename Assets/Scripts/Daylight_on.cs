@@ -18,13 +18,6 @@ public class Daylight_on : MonoBehaviour, IPointerClickHandler
     }
     public void OnPointerClick(PointerEventData pointerData)
     {
-        if (GameManager.Instance.nightTime)
-        {
-            GameManager.Instance.nightTime = false;
-        }
-        else
-        {
-            GameManager.Instance.nightTime = true;
-        }
+        GameManager.Instance.nightTime = !GameManager.Instance.nightTime;
     }
 }

@@ -30,8 +30,9 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     [System.NonSerialized]
     public bool bgmPlay = true;//BGM再生中
     public bool bgmisplaying;
-    public bool bgmloop = true;//BGMループ再生
-    public bool bgmshufle = true;//BGMランダム再生
+    public float bgmstop = 0.0f;
+    public bool bgmloop;//BGMループ再生
+    public bool bgmshuffle;//BGMランダム再生
     [SerializeField]
     private TextMeshProUGUI TXbgmNum;
     [SerializeField]
@@ -45,6 +46,7 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     public GameObject calepage;//予定表画面
     public GameObject helppage;//遊び方画面
 
+    public System.DateTime dt;
     /*
     public int life;
     public int score;
@@ -128,9 +130,9 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         score = PlayerPrefs.GetInt("SCORE", 0);
         bgmNum = PlayerPrefs.GetInt("BGMnum", 0);
         slider_bgmVol.value = PlayerPrefs.GetFloat("BGMvol", 0.6f);
-        //bgmloop
-        //bgmshufle
-
+        bgmloop = System.Convert.ToBoolean(PlayerPrefs.GetInt("BGMset", 0) % 2);
+        bgmshuffle = System.Convert.ToBoolean(PlayerPrefs.GetInt("BGMset", 0) / 2);
+        
         for (int i = 0; i < memos.Length; i++)
         {
             memos[i] = PlayerPrefs.GetString("text" + i, "No" + i);
@@ -152,6 +154,7 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     // Update is called once per frame
     void Update()
     {
+        dt = System.DateTime.Now;
         //TXTimer01.text = string.Format("{0:00.00}", timer01);
         timer01m = (int)(timer01r / 60);
         timer01s = (int)(timer01r % 60);
@@ -179,13 +182,23 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         TXbgmLength.text = string.Format("{0:00}:{1:00}", ((int)bgmLength) / 60, ((int)bgmLength) % 60);
         if (!bgmloop) 
         {
-            if (!bgmisplaying && bgmPlay) 
+            if (!bgmisplaying && bgmPlay)
+            {
+                bgmstop += Time.deltaTime;
+            }
+            else
+            {
+                bgmstop = 0.0f;
+            }
+
+            if ((bgmstop > 0.1f) && bgmPlay)
             {
                 int x;
-                if (bgmshufle) { x = Random.Range(1, 10); }
+                if (bgmshuffle) { x = Random.Range(1, 10); }
                 else { x = 1; }
                 bgmNum = (bgmNum + x) % 10;
                 MusicManager.Instance.MusicChange(bgmNum);
+                PlayerPrefs.SetInt("BGMnum", bgmNum);
             }
         }
         //if (!timer01_on)

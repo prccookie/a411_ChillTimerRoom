@@ -30,6 +30,14 @@ public class Timer_on : MonoBehaviour, IPointerClickHandler, IPointerDownHandler
         {
             myimage.fillAmount =GameManager.Instance.timer01 / 60;
         }
+        if (myname == "HandS_Clock01")
+        {
+            this.transform.rotation = Quaternion.Euler(0, 0, ((GameManager.Instance.dt.Hour)%12 * -30 - GameManager.Instance.dt.Minute * 0.5f));
+        }
+        if (myname == "HandL_Clock01")
+        {
+            this.transform.rotation = Quaternion.Euler(0, 0, GameManager.Instance.dt.Minute * -6);
+        }
     }
     public void OnPointerClick(PointerEventData pointerData)
     {

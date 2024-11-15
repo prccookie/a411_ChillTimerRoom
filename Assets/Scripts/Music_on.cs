@@ -47,7 +47,16 @@ public class Music_on : MonoBehaviour, IPointerClickHandler
 
             MusicManager.Instance.MusicChange(GameManager.Instance.bgmNum);
         }
+        else if (myname == "loop")
+        {
+            GameManager.Instance.bgmloop = !GameManager.Instance.bgmloop;
+        }
+        else if (myname == "shuffle")
+        {
+            GameManager.Instance.bgmshuffle = !GameManager.Instance.bgmshuffle;
+        }
         PlayerPrefs.SetInt("BGMnum", GameManager.Instance.bgmNum);
         PlayerPrefs.SetFloat("BGMvol", GameManager.Instance.slider_bgmVol.value);
+        PlayerPrefs.SetInt("BGMset", System.Convert.ToInt32(GameManager.Instance.bgmloop)+ System.Convert.ToInt32(GameManager.Instance.bgmshuffle) * 2);
     }
 }
