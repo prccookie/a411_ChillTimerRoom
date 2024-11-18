@@ -56,6 +56,10 @@ public class Timer_on : MonoBehaviour, IPointerClickHandler, IPointerDownHandler
                 GameManager.Instance.timer01r = GameManager.Instance.timer01 * 60;
             }
         }
+        if (myname == "Button_Clock01")
+        {
+            GameManager.Instance.alarm01_on = !GameManager.Instance.alarm01_on;
+        }
     }
     public void OnPointerDown(PointerEventData eventData)
     {

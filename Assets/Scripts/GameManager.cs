@@ -12,10 +12,21 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     public float timer01r;//内部データのタイマー、秒単位
     private int timer01m;//表示用タイマー、timer01rの分部分
     private int timer01s;//表示用タイマー、timer01rの秒部分
+    [System.NonSerialized]
+    public int alarm01;//ボタンと対応するアラーム、分単位
+    //[System.NonSerialized]
+    private int alarm01h;//alarm01の時部分
+    //[System.NonSerialized]
+    private int alarm01m;//alarm01の分部分
     [SerializeField]
     private TextMeshProUGUI TXTimer01;
     public Slider slider_timer01;
     public bool timer01_on;
+    public bool alarm01_on;
+    [SerializeField]
+    private TextMeshProUGUI TXAlarm01;
+    [SerializeField]
+    private GameObject AlarmObject;
     public int score;
 
     public bool nightTime;//背景用bool変数、trueだと夜にする
@@ -158,9 +169,12 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         //TXTimer01.text = string.Format("{0:00.00}", timer01);
         timer01m = (int)(timer01r / 60);
         timer01s = (int)(timer01r % 60);
+        alarm01h = (alarm01 / 60);
+        alarm01m = (alarm01 % 60);
         //timer01m = (int)(timer01);
         //timer01s = (int)((timer01 - timer01m) * 60);
         TXTimer01.text = string.Format("{0:00}:{1:00}", timer01m, timer01s);
+        TXAlarm01.text = string.Format("{0:00}:{1:00}", alarm01h, alarm01m);
         if (timer01_on )
         {
             //timer01 -= Time.deltaTime / 60;
@@ -199,6 +213,13 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
                 bgmNum = (bgmNum + x) % 10;
                 MusicManager.Instance.MusicChange(bgmNum);
                 PlayerPrefs.SetInt("BGMnum", bgmNum);
+            }
+        }
+        if (alarm01_on) 
+        {
+            if ((dt.Hour == alarm01h) && (dt.Minute == alarm01m))
+            {
+                AlarmObject.SetActive(true);
             }
         }
         //if (!timer01_on)
