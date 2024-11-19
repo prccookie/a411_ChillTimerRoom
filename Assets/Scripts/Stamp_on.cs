@@ -8,6 +8,8 @@ public class Stamp_on : MonoBehaviour
     private string myname;
     private int myid;
     private Image myimage;
+    private Sprite mysprite;
+    private Sprite notsprite;
     // Start is called before the first frame update
     void Start()
     {
@@ -15,6 +17,8 @@ public class Stamp_on : MonoBehaviour
         myid = int.Parse(myname.Substring(7,1));
         myname = myname.Substring(0, 5);
         myimage = GetComponent<Image>();
+        mysprite = myimage.sprite;
+        notsprite = GameManager.Instance.notyet;
     }
 
     // Update is called once per frame
@@ -24,11 +28,11 @@ public class Stamp_on : MonoBehaviour
         {
             if (GameManager.Instance.score / 10 > myid)
             {
-                myimage.color = Color.white;
+                myimage.sprite = mysprite;
             }
             else
             {
-                myimage.color = Color.clear;
+                myimage.sprite = notsprite;
             }
         }
         else

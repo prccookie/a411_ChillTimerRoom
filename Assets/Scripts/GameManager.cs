@@ -58,6 +58,7 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     public GameObject helppage;//遊び方画面
 
     public System.DateTime dt;
+    public Sprite notyet;
     /*
     public int life;
     public int score;
@@ -191,7 +192,7 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
             }
         }
         slider_timer01.interactable = !timer01_on;
-        TXbgmNum.text = string.Format("No.{0:0}", bgmNum);
+        TXbgmNum.text = string.Format(".{0:0}", bgmNum);
         TXbgmTime.text = string.Format("{0:00}:{1:00}", ((int)bgmTime) / 60, ((int)bgmTime) % 60);
         TXbgmLength.text = string.Format("{0:00}:{1:00}", ((int)bgmLength) / 60, ((int)bgmLength) % 60);
         if (!bgmloop) 
