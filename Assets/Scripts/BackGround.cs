@@ -6,6 +6,7 @@ using UnityEngine.UI;
 public class BackGround : MonoBehaviour
 {
     private Image myimage;
+    private Sprite bg00;
     [SerializeField]
     public Sprite bg01;
     [SerializeField]
@@ -14,12 +15,17 @@ public class BackGround : MonoBehaviour
     void Start()
     {
         myimage = GetComponent<Image>();
+        bg00 = myimage.sprite;
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (GameManager.Instance.nightTime) 
+        if (GameManager.Instance.sex == 0)
+        {
+            myimage.sprite = bg00;
+        }
+        else if (GameManager.Instance.nightTime) 
         {
             myimage.sprite = bg02;
         }

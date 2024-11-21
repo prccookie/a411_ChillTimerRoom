@@ -39,6 +39,8 @@ public class alarm_plus : MonoBehaviour, IPointerClickHandler
             else if (myname == "-600" && GameManager.Instance.alarm01 < 600)
             { GameManager.Instance.alarm01 += 1200; }
             else GameManager.Instance.alarm01 = (GameManager.Instance.alarm01 + myplus + 1440)%1440;
+
+            GameManager.Instance.slider_alarm01.value = GameManager.Instance.alarm01;
         }
     }
 }

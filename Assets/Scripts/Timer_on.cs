@@ -38,6 +38,14 @@ public class Timer_on : MonoBehaviour, IPointerClickHandler, IPointerDownHandler
         {
             this.transform.rotation = Quaternion.Euler(0, 0, GameManager.Instance.dt.Minute * -6);
         }
+        if (myname == "HandS_Alarm01")
+        {
+            this.transform.rotation = Quaternion.Euler(0, 0, (GameManager.Instance.alarm01 * -0.5f));
+        }
+        if (myname == "HandL_Alarm01")
+        {
+            this.transform.rotation = Quaternion.Euler(0, 0, (GameManager.Instance.alarm01 % 60) * -6);
+        }
     }
     public void OnPointerClick(PointerEventData pointerData)
     {
@@ -56,9 +64,16 @@ public class Timer_on : MonoBehaviour, IPointerClickHandler, IPointerDownHandler
                 GameManager.Instance.timer01r = GameManager.Instance.timer01 * 60;
             }
         }
-        if (myname == "Button_Clock01")
+        if (myname == "Button_Alarm01")
         {
             GameManager.Instance.alarm01_on = !GameManager.Instance.alarm01_on;
+        }
+        if (myname == "Slider_Alarm01")
+        {
+            if (!GameManager.Instance.alarm01_on)
+            {
+                GameManager.Instance.alarm01 = (int)GameManager.Instance.slider_alarm01.value;
+            }
         }
     }
     public void OnPointerDown(PointerEventData eventData)
@@ -71,6 +86,13 @@ public class Timer_on : MonoBehaviour, IPointerClickHandler, IPointerDownHandler
                 GameManager.Instance.timer01r = GameManager.Instance.timer01 * 60;
             }
         }
+        if (myname == "Slider_Alarm01")
+        {
+            if (!GameManager.Instance.alarm01_on)
+            {
+                GameManager.Instance.alarm01 = (int)GameManager.Instance.slider_alarm01.value;
+            }
+        }
     }
     public void OnDrag(PointerEventData eventData)
     {
@@ -80,6 +102,13 @@ public class Timer_on : MonoBehaviour, IPointerClickHandler, IPointerDownHandler
             {
                 GameManager.Instance.timer01 = GameManager.Instance.slider_timer01.value;
                 GameManager.Instance.timer01r = GameManager.Instance.timer01 * 60;
+            }
+        }
+        if (myname == "Slider_Alarm01")
+        {
+            if (!GameManager.Instance.alarm01_on)
+            {
+                GameManager.Instance.alarm01 = (int)GameManager.Instance.slider_alarm01.value;
             }
         }
     }

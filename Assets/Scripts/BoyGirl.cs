@@ -27,5 +27,9 @@ public class BoyGirl : MonoBehaviour, IPointerClickHandler
         {
             GameManager.Instance.sex = 2;
         }
+        if (myname == "GotoTitle")
+        {
+            GameManager.Instance.sex = 0;
+        }
     }
 }

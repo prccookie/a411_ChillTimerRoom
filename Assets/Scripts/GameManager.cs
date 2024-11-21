@@ -22,6 +22,7 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     private TextMeshProUGUI TXTimer01;
     public Slider slider_timer01;
     public bool timer01_on;
+    public Slider slider_alarm01;
     public bool alarm01_on;
     [SerializeField]
     private TextMeshProUGUI TXAlarm01;
@@ -32,12 +33,14 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     public bool nightTime;//背景用bool変数、trueだと夜にする
     public int sex;//性別 0:タイトル画面、1:boy、2:girl
     public int action;//作業
+    private Color colorstr;
 
     [System.NonSerialized]
     public int bgmNum;//BGM番号
     public float bgmTime;//BGM経過時間
     public float bgmLength;//BGM収録時間
     public Slider slider_bgmVol;//BGM音量
+    public Slider slider_bgmTime;//BGM時間
     [System.NonSerialized]
     public bool bgmPlay = true;//BGM再生中
     public bool bgmisplaying;
@@ -176,6 +179,14 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         //timer01s = (int)((timer01 - timer01m) * 60);
         TXTimer01.text = string.Format("{0:00}:{1:00}", timer01m, timer01s);
         TXAlarm01.text = string.Format("{0:00}:{1:00}", alarm01h, alarm01m);
+
+        //昼夜で色を変える
+        colorstr = new Color(1, 1, 1) * System.Convert.ToInt32(GameManager.Instance.nightTime);
+        colorstr.a = 1;
+        //TXTimer01.color = colorstr; 
+        //TXAlarm01.color = colorstr;
+
+        //タイマーセット
         if (timer01_on )
         {
             //timer01 -= Time.deltaTime / 60;
@@ -192,9 +203,14 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
             }
         }
         slider_timer01.interactable = !timer01_on;
+
+        //音楽プレイヤー
         TXbgmNum.text = string.Format(".{0:0}", bgmNum);
         TXbgmTime.text = string.Format("{0:00}:{1:00}", ((int)bgmTime) / 60, ((int)bgmTime) % 60);
         TXbgmLength.text = string.Format("{0:00}:{1:00}", ((int)bgmLength) / 60, ((int)bgmLength) % 60);
+        slider_bgmTime.value = bgmTime;
+        slider_bgmTime.maxValue = bgmLength;
+        //次の曲またはシャッフル再生
         if (!bgmloop) 
         {
             if (!bgmisplaying && bgmPlay)
@@ -216,6 +232,8 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
                 PlayerPrefs.SetInt("BGMnum", bgmNum);
             }
         }
+
+        //アラームセット
         if (alarm01_on) 
         {
             if ((dt.Hour == alarm01h) && (dt.Minute == alarm01m))
@@ -223,6 +241,7 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
                 AlarmObject.SetActive(true);
             }
         }
+        slider_alarm01.interactable = !alarm01_on;
         //if (!timer01_on)
         //timer01 = slider_timer01.value;
         /*
