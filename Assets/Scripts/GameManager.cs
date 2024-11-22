@@ -28,6 +28,8 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     private TextMeshProUGUI TXAlarm01;
     [SerializeField]
     private GameObject AlarmObject;
+    [SerializeField]
+    private TextMeshProUGUI TXClock01;
     public int score;
 
     public bool nightTime;//背景用bool変数、trueだと夜にする
@@ -62,6 +64,11 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
 
     public System.DateTime dt;
     public Sprite notyet;
+
+    public Sprite button_t;
+    public Sprite button_b;
+    public Sprite button_o;
+    public Sprite button_o2;
     /*
     public int life;
     public int score;
@@ -179,6 +186,7 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         //timer01s = (int)((timer01 - timer01m) * 60);
         TXTimer01.text = string.Format("{0:00}:{1:00}", timer01m, timer01s);
         TXAlarm01.text = string.Format("{0:00}:{1:00}", alarm01h, alarm01m);
+        TXClock01.text = string.Format("{0:00}:{1:00}", dt.Hour, dt.Minute);
 
         //昼夜で色を変える
         colorstr = new Color(1, 1, 1) * System.Convert.ToInt32(GameManager.Instance.nightTime);
