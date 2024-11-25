@@ -9,13 +9,16 @@ public class alarm_plus : MonoBehaviour, IPointerClickHandler
     private string myname;
     private int myplus;
     private Image myimage;
+    private Image childimage0;
+    private Image childimage1;
     // Start is called before the first frame update
     void Start()
     {
         myname = this.gameObject.name;
 
         myplus = int.Parse(myname);
-        myimage = GetComponent<Image>();
+        childimage0 = transform.GetChild(0).gameObject.GetComponent<Image>();
+        childimage1 = transform.GetChild(1).gameObject.GetComponent<Image>();
     }
 
     // Update is called once per frame
@@ -23,22 +26,20 @@ public class alarm_plus : MonoBehaviour, IPointerClickHandler
     {
         if (!GameManager.Instance.alarm01_on)
         {
-            myimage.color = new Color(myimage.color.r, myimage.color.g, myimage.color.b, 1.0f);
+            childimage0.color = new Color(childimage0.color.r, childimage0.color.g, childimage0.color.b, 1.0f);
+            childimage1.color = new Color(childimage1.color.r, childimage1.color.g, childimage1.color.b, 1.0f);
         }
         else
         {
-            myimage.color = new Color(myimage.color.r, myimage.color.g, myimage.color.b, 0.7f);
+            childimage0.color = new Color(childimage0.color.r, childimage0.color.g, childimage0.color.b, 0.7f);
+            childimage1.color = new Color(childimage1.color.r, childimage1.color.g, childimage1.color.b, 0.7f);
         }
     }
     public void OnPointerClick(PointerEventData pointerData)
     {
         if (!GameManager.Instance.alarm01_on)
         {
-            if (myname == "+600" && GameManager.Instance.alarm01 >= 1200) 
-            { GameManager.Instance.alarm01 -= 1200; }
-            else if (myname == "-600" && GameManager.Instance.alarm01 < 600)
-            { GameManager.Instance.alarm01 += 1200; }
-            else GameManager.Instance.alarm01 = (GameManager.Instance.alarm01 + myplus + 1440)%1440;
+            GameManager.Instance.alarm01 = (GameManager.Instance.alarm01 + myplus + 1440)%1440;
 
             GameManager.Instance.slider_alarm01.value = GameManager.Instance.alarm01;
         }

@@ -29,7 +29,11 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     [SerializeField]
     private GameObject AlarmObject;
     [SerializeField]
+    private GameObject TimerObject;
+    [SerializeField]
     private TextMeshProUGUI TXClock01;
+    [SerializeField]
+    private Image IMClock01;
     public int score;
 
     public bool nightTime;//背景用bool変数、trueだと夜にする
@@ -193,6 +197,8 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         colorstr.a = 1;
         //TXTimer01.color = colorstr; 
         //TXAlarm01.color = colorstr;
+        TXClock01.color = colorstr;
+        IMClock01.color = colorstr;
 
         //タイマーセット
         if (timer01_on )
