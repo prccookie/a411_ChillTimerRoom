@@ -40,8 +40,12 @@ public class Timer_plus : MonoBehaviour, IPointerClickHandler
     {
         if (!GameManager.Instance.timer01_on) 
         {
-            GameManager.Instance.timer01r = Mathf.Clamp(GameManager.Instance.timer01r + myplus, 0, 3600);
-            GameManager.Instance.timer01 = GameManager.Instance.timer01r / 60;
+            //GameManager.Instance.timer01r = Mathf.Clamp(GameManager.Instance.timer01r + myplus, 0, 3600);
+            //double型にはClampがなかった
+            GameManager.Instance.timer01r = GameManager.Instance.timer01r + myplus;
+            if (GameManager.Instance.timer01r < 0) GameManager.Instance.timer01r = 0;
+            if (GameManager.Instance.timer01r > 3600) GameManager.Instance.timer01r = 3600;
+            GameManager.Instance.timer01 = (float)(GameManager.Instance.timer01r / 60);
             GameManager.Instance.slider_timer01.value = GameManager.Instance.timer01;
         }
     }

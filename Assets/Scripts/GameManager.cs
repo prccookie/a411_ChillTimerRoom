@@ -9,14 +9,15 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
 {
     [System.NonSerialized]
     public float timer01;//スライダーと対応するタイマー、分単位
-    public float timer01r;//内部データのタイマー、秒単位
+    public double timer01r;//内部データのタイマー、秒単位
+    public System.DateTime timer01dt;//実時間参照のタイマー
+    private System.DateTime timer01f;//実時間参照のタイマー1フレーム後
+    private System.TimeSpan timer01delta;//timer01f - timer01dt
     private int timer01m;//表示用タイマー、timer01rの分部分
     private int timer01s;//表示用タイマー、timer01rの秒部分
     [System.NonSerialized]
     public int alarm01;//ボタンと対応するアラーム、分単位
-    //[System.NonSerialized]
     private int alarm01h;//alarm01の時部分
-    //[System.NonSerialized]
     private int alarm01m;//alarm01の分部分
     [SerializeField]
     private TextMeshProUGUI TXTimer01;
@@ -40,6 +41,7 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     public int sex;//性別 0:タイトル画面、1:boy、2:girl
     public int action;//作業
     private Color colorstr;
+    private float lastupdate;//Time.time、5分以上経過しているとスタンプ追加
 
     [System.NonSerialized]
     public int bgmNum;//BGM番号
@@ -145,7 +147,7 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     //public static int AdsCount = 0;//動画広告用カウント
     //[System.NonSerialized]
     //public bool Ads_Mobvie;//動画広告用boolカウント
-    [System.NonSerialized]
+    //[System.NonSerialized]
     public float Ads_Timer;//動画広告用タイマー、600(10分)で広告再生
 
     // Start is called before the first frame update
@@ -158,10 +160,17 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         slider_bgmVol.value = PlayerPrefs.GetFloat("BGMvol", 0.6f);
         bgmloop = System.Convert.ToBoolean(PlayerPrefs.GetInt("BGMset", 0) % 2);
         bgmshuffle = System.Convert.ToBoolean(PlayerPrefs.GetInt("BGMset", 0) / 2);
-        
+        alarm01 = PlayerPrefs.GetInt("Alarm", 0);
+        slider_alarm01.value = alarm01;
+        timer01r = (double)PlayerPrefs.GetFloat("Timer", 0.0f);
+        timer01 = (float)timer01r / 60;
+        slider_timer01.value = timer01;
+
+        lastupdate = Time.time;
+
         for (int i = 0; i < memos.Length; i++)
         {
-            memos[i] = PlayerPrefs.GetString("text" + i, "No" + i);
+            memos[i] = PlayerPrefs.GetString("text" + i, /*"No" + i*/"");
         }
         /*
         TXScore = TextScore.GetComponent<TextMeshProUGUI>();
@@ -181,6 +190,7 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     void Update()
     {
         dt = System.DateTime.Now;
+        Ads_Timer += Time.deltaTime;
         //TXTimer01.text = string.Format("{0:00.00}", timer01);
         timer01m = (int)(timer01r / 60);
         timer01s = (int)(timer01r % 60);
@@ -204,16 +214,19 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         if (timer01_on )
         {
             //timer01 -= Time.deltaTime / 60;
-            timer01r -= Time.deltaTime;
-            timer01 = timer01r / 60;
+            timer01f = System.DateTime.Now;
+            timer01delta = timer01f - timer01dt;
+            timer01r -= timer01delta.TotalSeconds;
+            //timer01r -= Time.deltaTime;
+            timer01dt = timer01f;
+            timer01 = (float)timer01r / 60;
             slider_timer01.value = timer01;
             if (timer01r <= 0) 
             {
                 timer01r = 0;
+                TimerObject.SetActive(true);
                 timer01_on = false;
-                score++;
-                score = Mathf.Clamp(score, 0, 89);
-                PlayerPrefs.SetInt("SCORE", score);
+                scoreup();
             }
         }
         slider_timer01.interactable = !timer01_on;
@@ -253,6 +266,8 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
             if ((dt.Hour == alarm01h) && (dt.Minute == alarm01m))
             {
                 AlarmObject.SetActive(true);
+                alarm01_on = false;
+                scoreup();
             }
         }
         slider_alarm01.interactable = !alarm01_on;
@@ -320,6 +335,21 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         }
         PlayerPrefs.SetInt("BGMnum", bgmNum);
         PlayerPrefs.SetFloat("BGMvol", slider_bgmVol.value);
+    }
+    public void scoreup()
+    {
+        if ((lastupdate - Time.time) > 300.0f)
+        {
+            score++;
+            score = Mathf.Clamp(score, 0, 89);
+            PlayerPrefs.SetInt("SCORE", score);
+            lastupdate = Time.time;
+        }
+    }
+    public void alarmsave()
+    {
+        PlayerPrefs.SetInt("Alarm", alarm01);
+        PlayerPrefs.SetFloat("Timer", (float)timer01r);
     }
     /*
     //タイトル画面でStartを選択したとき

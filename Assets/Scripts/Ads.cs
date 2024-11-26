@@ -33,7 +33,7 @@ public class Ads : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (GameManager.Instance.Ads_Timer >= 600 && !GameManager.Instance.timer01_on)
+        if (GameManager.Instance.Ads_Timer >= 600)
         {
             //IsLoadedInterstitial で広告表示の準備が出来ているか確認
             if (!_interstitialDisplayed && _adManager.IsLoadedInterstitial)

@@ -52,7 +52,10 @@ public class Timer_on : MonoBehaviour, IPointerClickHandler, IPointerDownHandler
         if (myname == "Button_Timer01")
         {
             if (!GameManager.Instance.timer01_on && GameManager.Instance.timer01r > 0)
+            {
                 GameManager.Instance.timer01_on = true;
+                GameManager.Instance.timer01dt = System.DateTime.Now;
+            }
             else if (GameManager.Instance.timer01_on)
                 GameManager.Instance.timer01_on = false;
         }
@@ -75,6 +78,7 @@ public class Timer_on : MonoBehaviour, IPointerClickHandler, IPointerDownHandler
                 GameManager.Instance.alarm01 = (int)GameManager.Instance.slider_alarm01.value;
             }
         }
+        GameManager.Instance.alarmsave();
     }
     public void OnPointerDown(PointerEventData eventData)
     {
@@ -93,6 +97,7 @@ public class Timer_on : MonoBehaviour, IPointerClickHandler, IPointerDownHandler
                 GameManager.Instance.alarm01 = (int)GameManager.Instance.slider_alarm01.value;
             }
         }
+        GameManager.Instance.alarmsave();
     }
     public void OnDrag(PointerEventData eventData)
     {
@@ -111,5 +116,6 @@ public class Timer_on : MonoBehaviour, IPointerClickHandler, IPointerDownHandler
                 GameManager.Instance.alarm01 = (int)GameManager.Instance.slider_alarm01.value;
             }
         }
+        GameManager.Instance.alarmsave();
     }
 }
