@@ -41,7 +41,7 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     public int sex;//性別 0:タイトル画面、1:boy、2:girl
     public int action;//作業
     private Color colorstr;
-    private float lastupdate;//Time.time、5分以上経過しているとスタンプ追加
+    private float lastupdate;//Time.time、前回から10秒未満のときはスタンプ追加されない
 
     [System.NonSerialized]
     public int bgmNum;//BGM番号
@@ -75,79 +75,6 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     public Sprite button_b;
     public Sprite button_o;
     public Sprite button_o2;
-    /*
-    public int life;
-    public int score;
-    public int Hscore;
-    public int charge;
-    //[System.NonSerialized]
-    public int GamePlay = 0;//0:タイトル画面 1:プレイ中 2:ポーズ中 3:ゲームオーバー（リザルト画面）
-    //public bool Pouse;//ポーズ中はon
-    public bool HVshoot;//高速連射開始でon
-    public bool HVshoot_off;//高速連射終了でon
-    public int score_atHVS;//高速連射中の獲得点
-    public int hit_atHVS;//高速連射中の撃破数
-
-    public Sprite[] enemy_sprite = new Sprite[5];
-    public Sprite HVbullet_sprite;
-    public Sprite HVshootButtom_sprite;
-    public Sprite HVshootPlayer_sprite;
-
-    [SerializeField]
-    private GameObject TextScore;
-    [SerializeField]
-    private GameObject TextLife;
-    [SerializeField]
-    private GameObject TextCharge;
-    [SerializeField]
-    private GameObject TextHiScore;
-    [SerializeField]
-    private GameObject TextScore_res;
-    [SerializeField]
-    private GameObject TextHiScore_res;
-    private TextMeshProUGUI TXScore;
-    private TextMeshProUGUI TXLife;
-    private TextMeshProUGUI TXCharge;
-    //    private TextMeshProUGUI TXResult;
-    public Slider slider_charge;
-    private TextMeshProUGUI TXHiScore;
-    private TextMeshProUGUI TXScore_res;
-    private TextMeshProUGUI TXHiScore_res;
-
-    public GameObject TextScore2pos;//4:3用のTXScore位置
-    private Vector2 PosScore;
-    private Vector2 PosScore2;
-
-    public GameObject canvus0;//GamePlay = 0 のときに 表示されるcanvus
-    public GameObject canvus0_title;//GamePlay = 0 のときに 表示されるcanvus1
-    public GameObject canvus0_howto;//GamePlay = 0 のときに 表示されるcanvus2
-    public GameObject canvus0_reset;//GamePlay = 0 のときに 表示されるcanvus3
-    public GameObject canvus1;//GamePlay = 1 のときに 表示されるcanvus
-    public GameObject pause_board;
-    public GameObject result_board;
-    public GameObject gameover_logo;
-    public GameObject enemy_kaboon;
-
-    public float EnemyTimer = 0.0f;
-    private bool replay_flag;
-    private float ReplayTimer = 0.0f;
-    public float GameoverTimer = 0.0f;
-
-    //[System.NonSerialized]
-    public bool dameged_flag;
-    public bool gameover_flag;
-    public bool del_enemys;
-
-    [System.NonSerialized]
-    public int pageNO;
-    [System.NonSerialized]
-    public float starttime;
-    */
-    //[System.NonSerialized]
-    //public static int AdsCount = 0;//動画広告用カウント
-    //[System.NonSerialized]
-    //public bool Ads_Mobvie;//動画広告用boolカウント
-    //[System.NonSerialized]
     public float Ads_Timer;//動画広告用タイマー、600(10分)で広告再生
 
     // Start is called before the first frame update
@@ -172,18 +99,6 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         {
             memos[i] = PlayerPrefs.GetString("text" + i, /*"No" + i*/"");
         }
-        /*
-        TXScore = TextScore.GetComponent<TextMeshProUGUI>();
-        TXLife = TextLife.GetComponent<TextMeshProUGUI>();
-        TXCharge = TextCharge.GetComponent<TextMeshProUGUI>();
-        PosScore = TextScore.transform.position;
-        PosScore2 = TextScore2pos.transform.position;
-        TXHiScore = TextHiScore.GetComponent<TextMeshProUGUI>();
-        TXScore_res = TextScore_res.GetComponent<TextMeshProUGUI>();
-        TXHiScore_res = TextHiScore_res.GetComponent<TextMeshProUGUI>();
-
-        canvus1.SetActive(false);
-        */
     }
 
     // Update is called once per frame
@@ -203,8 +118,10 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         TXClock01.text = string.Format("{0:00}:{1:00}", dt.Hour, dt.Minute);
 
         //昼夜で色を変える
-        colorstr = new Color(1, 1, 1) * System.Convert.ToInt32(GameManager.Instance.nightTime);
-        colorstr.a = 1;
+        //colorstr = new Color(1, 1, 1) * System.Convert.ToInt32(GameManager.Instance.nightTime);
+        //colorstr.a = 1;
+        byte clr = (byte)(204 * System.Convert.ToInt32(GameManager.Instance.nightTime) + 51);
+        colorstr = new Color32(clr, clr, clr, 255);
         //TXTimer01.color = colorstr; 
         //TXAlarm01.color = colorstr;
         TXClock01.color = colorstr;
@@ -271,60 +188,6 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
             }
         }
         slider_alarm01.interactable = !alarm01_on;
-        //if (!timer01_on)
-        //timer01 = slider_timer01.value;
-        /*
-        TXScore.text = string.Format("Score:{0:000000}", score);
-        TXLife.text = string.Format("LIFE:{0}", life);
-        TXCharge.text = string.Format("charges:{0}", charge/10);
-        //TXScore.text = Mathf.Clamp(mode1 - score, 0, 100) + "";
-        //TXTime2.text = string.Format("<color=#E6E6E600>0</color><size=7>{0}</size>", time002[1]);
-        //TXResult.text = string.Format("{0}<color=#ECC37B00>{1}</color>", str1, str2);
-        TXHiScore.text = string.Format("{0:000000}", Hscore);
-        TXScore_res.text = string.Format("      Score     :{0:000000}", score);
-        TXHiScore_res.text = string.Format("HighScore:{0:000000}", Hscore);
-
-        slider_charge.value = charge;
-
-        if(1.0f * Screen.width/Screen.height > 1.5f)
-        {
-            TextScore.transform.position = PosScore;
-        }
-        else
-        {
-            TextScore.transform.position = PosScore2;
-        }
-
-        if (score > Hscore)
-        {
-            Hscore = score;
-            PlayerPrefs.SetInt("HIGHSCORE", Hscore);
-        }
-
-        if(replay_flag)
-        {
-            ReplayTimer += Time.deltaTime;
-            if (ReplayTimer > 0.1f)
-            {
-                replay_flag = false;
-                ReplayTimer = 0;
-                maingame();
-            }
-        }
-        if (gameover_flag && GamePlay == 3)
-        {
-            gameover_logo.SetActive(true);
-            GameoverTimer += Time.deltaTime;
-            if(GameoverTimer > 2.0f)
-            {
-                gameover_logo.SetActive(false);
-                result_board.SetActive(true);
-                gameover_flag = false;
-                GameoverTimer = 0.0f;
-                MusicManager.Instance.MusicChange(2);
-            }
-        }
-        */
     }
     //予定表の内容を記録
     public void memosave()
@@ -338,10 +201,10 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
     }
     public void scoreup()
     {
-        if ((lastupdate - Time.time) > 300.0f)
+        if ((Time.time - lastupdate) > 10.0f)
         {
             score++;
-            score = Mathf.Clamp(score, 0, 89);
+            score = Mathf.Clamp(score, 0, 99);
             PlayerPrefs.SetInt("SCORE", score);
             lastupdate = Time.time;
         }
@@ -351,98 +214,4 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
         PlayerPrefs.SetInt("Alarm", alarm01);
         PlayerPrefs.SetFloat("Timer", (float)timer01r);
     }
-    /*
-    //タイトル画面でStartを選択したとき
-    public void maingame()
-    {
-        life = 3;
-        score = 0;
-        charge = 0;
-        HVshoot = false;
-        HVshoot_off = true;
-        score_atHVS = 0;
-        hit_atHVS = 0;
-        EnemyTimer = 25.0f;
-        GameoverTimer = 0.0f;
-
-        GamePlay = 1;
-        Time.timeScale = 1.0f;
-        canvus0.SetActive(false);
-        canvus1.SetActive(true);
-        pause_board.SetActive(false);
-        result_board.SetActive(false);
-        gameover_logo.SetActive(false);
-        MusicManager.Instance.MusicChange(1);
-    }
-    //タイトル画面で遊び方を選択したとき
-    public void howto()
-    {
-        canvus0_howto.SetActive(true);
-        canvus0_title.SetActive(false);
-    }
-    //遊び方画面で戻るを選択したとき
-    public void howtoend()
-    {
-        canvus0_title.SetActive(true);
-        canvus0_howto.SetActive(false);
-        canvus0_reset.SetActive(false);
-    }
-    //ゲーム画面でポーズを選択したとき
-    public void pause()
-    {
-        SoundManager.Instance.Play("ポーズ");
-        pause_board.SetActive(true);
-        GamePlay = 2;
-        Time.timeScale = 0.0f;
-    }
-    //ポーズ画面でReturnToGameを選択したとき
-    public void pause_off()
-    {
-        GamePlay = 1;
-        Time.timeScale = 1.0f;
-        SoundManager.Instance.Play("ボタン");
-        pause_board.SetActive(false);
-    }
-    //ポーズ画面でReturnToTitleを選択したとき
-    public void returntitle()
-    {
-        life = 3;
-        score = 0;
-        charge = 0;
-        HVshoot = false;
-        HVshoot_off = true;
-        score_atHVS = 0;
-        hit_atHVS = 0;
-        EnemyTimer = 0.0f;
-
-        GamePlay = 0;
-        Time.timeScale = 1.0f;
-        canvus0.SetActive(true);
-        canvus1.SetActive(false);
-        MusicManager.Instance.MusicChange(0);
-    }
-    //ポーズ画面でReplayを選択したとき
-    public void replay()
-    {
-        Time.timeScale = 1.0f;
-        GamePlay = 0;
-        canvus1.SetActive(false);
-        replay_flag = true;
-        MusicManager.Instance.MusicChange(1);
-    }
-    //life=0になったとき
-    public void gameover()
-    {
-        AdsCount++;
-        GamePlay = 3;
-        gameover_flag = true;
-        MusicManager.Instance.MusicStop();
-    }
-    //タイトル画面で記録消去を選択したとき
-    public void scorereset()
-    {
-        canvus0_reset.SetActive(true);
-        canvus0_title.SetActive(false);
-    }
-    */
 }

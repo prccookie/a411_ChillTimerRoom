@@ -449,7 +449,9 @@ PlayerSettings:
       m_Height: 324
       m_Kind: 2
       m_SubKind: 
-    - m_Textures: []
+    - m_Textures:
+      - {fileID: 2800000, guid: 96c5c4556da7ef548b51401322842b8c, type: 3}
+      - {fileID: 2800000, guid: 96c5c4556da7ef548b51401322842b8c, type: 3}
       m_Width: 216
       m_Height: 216
       m_Kind: 2

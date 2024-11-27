@@ -19,6 +19,10 @@ public class Stamp_on : MonoBehaviour
         myimage = GetComponent<Image>();
         mysprite = myimage.sprite;
         notsprite = GameManager.Instance.notyet;
+        if (myname == "badge")
+            myimage.sprite = null;
+        else
+            myimage.color = Color.clear;
     }
 
     // Update is called once per frame
@@ -37,7 +41,11 @@ public class Stamp_on : MonoBehaviour
         }
         else
         {
-            if (GameManager.Instance.score % 10 > myid)
+            if (GameManager.Instance.score > 89)
+            {
+                myimage.color = Color.white;
+            }
+            else if (GameManager.Instance.score % 10 > myid)
             {
                 myimage.color = Color.white;
             }
