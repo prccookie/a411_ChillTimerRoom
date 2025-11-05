@@ -1,0 +1,401 @@
+diff --git a/Assets/Scenes/MainScene.unity b/Assets/Scenes/MainScene.unity
+index 8b69f74..65060cc 100644
+--- a/Assets/Scenes/MainScene.unity
++++ b/Assets/Scenes/MainScene.unity
+@@ -13054,6 +13054,7 @@ RectTransform:
+   m_Children:
+   - {fileID: 228824438}
+   - {fileID: 2002576139}
++  - {fileID: 1231987133}
+   m_Father: {fileID: 415791777}
+   m_RootOrder: 0
+   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+@@ -18352,6 +18353,154 @@ MonoBehaviour:
+   m_Script: {fileID: 11500000, guid: 0e856f2ab65f0424886fc1d0a9f70cb1, type: 3}
+   m_Name: 
+   m_EditorClassIdentifier: 
++--- !u!1 &1231987132
++GameObject:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  serializedVersion: 6
++  m_Component:
++  - component: {fileID: 1231987133}
++  - component: {fileID: 1231987135}
++  - component: {fileID: 1231987134}
++  - component: {fileID: 1231987136}
++  m_Layer: 0
++  m_Name: Text (AdsTimer)
++  m_TagString: Untagged
++  m_Icon: {fileID: 0}
++  m_NavMeshLayer: 0
++  m_StaticEditorFlags: 0
++  m_IsActive: 1
++--- !u!224 &1231987133
++RectTransform:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 1231987132}
++  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
++  m_LocalPosition: {x: 0, y: 0, z: 0}
++  m_LocalScale: {x: 1, y: 1, z: 1}
++  m_ConstrainProportionsScale: 0
++  m_Children: []
++  m_Father: {fileID: 794496092}
++  m_RootOrder: 2
++  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
++  m_AnchorMin: {x: 0.5, y: 0.5}
++  m_AnchorMax: {x: 0.5, y: 0.5}
++  m_AnchoredPosition: {x: 0, y: 250}
++  m_SizeDelta: {x: 200, y: 50}
++  m_Pivot: {x: 0.5, y: 0.5}
++--- !u!114 &1231987134
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 1231987132}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: 
++  m_Material: {fileID: 0}
++  m_Color: {r: 1, g: 1, b: 1, a: 1}
++  m_RaycastTarget: 1
++  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
++  m_Maskable: 1
++  m_OnCullStateChanged:
++    m_PersistentCalls:
++      m_Calls: []
++  m_text: 0000
++  m_isRightToLeft: 0
++  m_fontAsset: {fileID: 11400000, guid: a26a8406804d645efbf0a02802ef5791, type: 2}
++  m_sharedMaterial: {fileID: 7548506872491864508, guid: a26a8406804d645efbf0a02802ef5791, type: 2}
++  m_fontSharedMaterials: []
++  m_fontMaterial: {fileID: 0}
++  m_fontMaterials: []
++  m_fontColor32:
++    serializedVersion: 2
++    rgba: 4294967295
++  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
++  m_enableVertexGradient: 0
++  m_colorMode: 3
++  m_fontColorGradient:
++    topLeft: {r: 1, g: 1, b: 1, a: 1}
++    topRight: {r: 1, g: 1, b: 1, a: 1}
++    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
++    bottomRight: {r: 1, g: 1, b: 1, a: 1}
++  m_fontColorGradientPreset: {fileID: 0}
++  m_spriteAsset: {fileID: 0}
++  m_tintAllSprites: 0
++  m_StyleSheet: {fileID: 0}
++  m_TextStyleHashCode: -1183493901
++  m_overrideHtmlColors: 0
++  m_faceColor:
++    serializedVersion: 2
++    rgba: 4294967295
++  m_fontSize: 36
++  m_fontSizeBase: 36
++  m_fontWeight: 400
++  m_enableAutoSizing: 0
++  m_fontSizeMin: 18
++  m_fontSizeMax: 72
++  m_fontStyle: 0
++  m_HorizontalAlignment: 2
++  m_VerticalAlignment: 256
++  m_textAlignment: 65535
++  m_characterSpacing: 0
++  m_wordSpacing: 0
++  m_lineSpacing: 0
++  m_lineSpacingMax: 0
++  m_paragraphSpacing: 0
++  m_charWidthMaxAdj: 0
++  m_enableWordWrapping: 1
++  m_wordWrappingRatios: 0.4
++  m_overflowMode: 0
++  m_linkedTextComponent: {fileID: 0}
++  parentLinkedComponent: {fileID: 0}
++  m_enableKerning: 1
++  m_enableExtraPadding: 0
++  checkPaddingRequired: 0
++  m_isRichText: 1
++  m_parseCtrlCharacters: 1
++  m_isOrthographic: 1
++  m_isCullingEnabled: 0
++  m_horizontalMapping: 0
++  m_verticalMapping: 0
++  m_uvLineOffset: 0
++  m_geometrySortingOrder: 0
++  m_IsTextObjectScaleStatic: 0
++  m_VertexBufferAutoSizeReduction: 0
++  m_useMaxVisibleDescender: 1
++  m_pageToDisplay: 1
++  m_margin: {x: 0, y: 0, z: 0, w: 0}
++  m_isUsingLegacyAnimationComponent: 0
++  m_isVolumetricText: 0
++  m_hasFontAssetChanged: 0
++  m_baseMaterial: {fileID: 0}
++  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
++--- !u!222 &1231987135
++CanvasRenderer:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 1231987132}
++  m_CullTransparentMesh: 1
++--- !u!114 &1231987136
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 1231987132}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: 020fe5ebcfdbc6146830a0055602fa50, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: 
+ --- !u!1 &1237145994
+ GameObject:
+   m_ObjectHideFlags: 0
+diff --git a/Assets/Scripts/Ads.cs b/Assets/Scripts/Ads.cs
+index d159f2e..44c094b 100644
+--- a/Assets/Scripts/Ads.cs
++++ b/Assets/Scripts/Ads.cs
+@@ -33,7 +33,7 @@ public class Ads : MonoBehaviour
+     // Update is called once per frame
+     void Update()
+     {
+-        if (GameManager.Instance.Ads_Timer >= 600)
++        if (GameManager.Instance.Ads_Flag)
+         {
+             //IsLoadedInterstitial で広告表示の準備が出来ているか確認
+             if (!_interstitialDisplayed && _adManager.IsLoadedInterstitial)
+@@ -41,7 +41,7 @@ public class Ads : MonoBehaviour
+                 Debug.Log("動画広告_if文");
+                 _adManager.ShowInterstitialAds(); //動画広告表示
+                 _interstitialDisplayed = true; //動画広告表示済にする
+-                GameManager.Instance.Ads_Timer = 0;
++                GameManager.Instance.Ads_FlagEND = true;
+             }
+         }
+     }
+diff --git a/Assets/Scripts/GameManager.cs b/Assets/Scripts/GameManager.cs
+index a75a02d..c9414c2 100644
+--- a/Assets/Scripts/GameManager.cs
++++ b/Assets/Scripts/GameManager.cs
+@@ -76,6 +76,8 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
+     public Sprite button_o;
+     public Sprite button_o2;
+     public float Ads_Timer;//動画広告用タイマー、600(10分)で広告再生
++    public bool Ads_Flag = false; //動画広告用bool
++    public bool Ads_FlagEND = false; //動画広告終了用bool
+ 
+     // Start is called before the first frame update
+     void Awake()
+@@ -105,7 +107,21 @@ public class GameManager : SingletonMonoBehaviour<GameManager>
+     void Update()
+     {
+         dt = System.DateTime.Now;
+-        Ads_Timer += Time.deltaTime;
++        if (!Ads_Flag)
++        {
++            Ads_Timer += Time.deltaTime;
++            if (Ads_Timer >= 60)
++            {
++                Ads_Flag = true;
++                Ads_Timer = 0;
++            }
++        }
++        if (Ads_FlagEND)
++        {
++            Ads_Flag = false;
++            Ads_FlagEND = false;
++        }
++
+         //TXTimer01.text = string.Format("{0:00.00}", timer01);
+         timer01m = (int)(timer01r / 60);
+         timer01s = (int)(timer01r % 60);
+diff --git a/ProjectSettings/ProjectSettings.asset b/ProjectSettings/ProjectSettings.asset
+index 2555d56..4f003fd 100644
+--- a/ProjectSettings/ProjectSettings.asset
++++ b/ProjectSettings/ProjectSettings.asset
+@@ -282,101 +282,120 @@ PlayerSettings:
+   m_BuildTargetPlatformIcons:
+   - m_BuildTarget: iPhone
+     m_Icons:
+-    - m_Textures: []
++    - m_Textures:
++      - {fileID: 0}
++      m_Width: 180
++      m_Height: 180
++      m_Kind: 0
++      m_SubKind: iPhone
++    - m_Textures:
++      - {fileID: 0}
++      m_Width: 120
++      m_Height: 120
++      m_Kind: 0
++      m_SubKind: iPhone
++    - m_Textures:
++      - {fileID: 0}
++      m_Width: 167
++      m_Height: 167
++      m_Kind: 0
++      m_SubKind: iPad
++    - m_Textures:
++      - {fileID: 0}
++      m_Width: 152
++      m_Height: 152
++      m_Kind: 0
++      m_SubKind: iPad
++    - m_Textures:
++      - {fileID: 0}
++      m_Width: 76
++      m_Height: 76
++      m_Kind: 0
++      m_SubKind: iPad
++    - m_Textures:
++      - {fileID: 0}
+       m_Width: 120
+       m_Height: 120
+       m_Kind: 3
+       m_SubKind: iPhone
+-    - m_Textures: []
++    - m_Textures:
++      - {fileID: 0}
+       m_Width: 80
+       m_Height: 80
+       m_Kind: 3
+       m_SubKind: iPhone
+-    - m_Textures: []
++    - m_Textures:
++      - {fileID: 0}
+       m_Width: 80
+       m_Height: 80
+       m_Kind: 3
+       m_SubKind: iPad
+-    - m_Textures: []
++    - m_Textures:
++      - {fileID: 0}
+       m_Width: 40
+       m_Height: 40
+       m_Kind: 3
+       m_SubKind: iPad
+-    - m_Textures: []
++    - m_Textures:
++      - {fileID: 0}
+       m_Width: 87
+       m_Height: 87
+       m_Kind: 1
+       m_SubKind: iPhone
+-    - m_Textures: []
++    - m_Textures:
++      - {fileID: 0}
+       m_Width: 58
+       m_Height: 58
+       m_Kind: 1
+       m_SubKind: iPhone
+-    - m_Textures: []
++    - m_Textures:
++      - {fileID: 0}
+       m_Width: 29
+       m_Height: 29
+       m_Kind: 1
+       m_SubKind: iPhone
+-    - m_Textures: []
++    - m_Textures:
++      - {fileID: 0}
+       m_Width: 58
+       m_Height: 58
+       m_Kind: 1
+       m_SubKind: iPad
+-    - m_Textures: []
++    - m_Textures:
++      - {fileID: 0}
+       m_Width: 29
+       m_Height: 29
+       m_Kind: 1
+       m_SubKind: iPad
+-    - m_Textures: []
++    - m_Textures:
++      - {fileID: 0}
+       m_Width: 60
+       m_Height: 60
+       m_Kind: 2
+       m_SubKind: iPhone
+-    - m_Textures: []
++    - m_Textures:
++      - {fileID: 0}
+       m_Width: 40
+       m_Height: 40
+       m_Kind: 2
+       m_SubKind: iPhone
+-    - m_Textures: []
++    - m_Textures:
++      - {fileID: 0}
+       m_Width: 40
+       m_Height: 40
+       m_Kind: 2
+       m_SubKind: iPad
+-    - m_Textures: []
++    - m_Textures:
++      - {fileID: 0}
+       m_Width: 20
+       m_Height: 20
+       m_Kind: 2
+       m_SubKind: iPad
+-    - m_Textures: []
++    - m_Textures:
++      - {fileID: 0}
+       m_Width: 1024
+       m_Height: 1024
+       m_Kind: 4
+       m_SubKind: App Store
+-    - m_Textures: []
+-      m_Width: 180
+-      m_Height: 180
+-      m_Kind: 0
+-      m_SubKind: iPhone
+-    - m_Textures: []
+-      m_Width: 120
+-      m_Height: 120
+-      m_Kind: 0
+-      m_SubKind: iPhone
+-    - m_Textures: []
+-      m_Width: 167
+-      m_Height: 167
+-      m_Kind: 0
+-      m_SubKind: iPad
+-    - m_Textures: []
+-      m_Width: 152
+-      m_Height: 152
+-      m_Kind: 0
+-      m_SubKind: iPad
+-    - m_Textures: []
+-      m_Width: 76
+-      m_Height: 76
+-      m_Kind: 0
+-      m_SubKind: iPad
+   - m_BuildTarget: Android
+     m_Icons:
+     - m_Textures: []
+diff --git a/ProjectSettings/UnityConnectSettings.asset b/ProjectSettings/UnityConnectSettings.asset
+index ef80683..ebaa31e 100644
+--- a/ProjectSettings/UnityConnectSettings.asset
++++ b/ProjectSettings/UnityConnectSettings.asset
+@@ -32,6 +32,6 @@ UnityConnectSettings:
+     m_GameIds:
+       AndroidPlayer: 5715188
+       iPhonePlayer: 5715189
+-    m_GameId: 5715189
++    m_GameId: 5715188
+   PerformanceReportingSettings:
+     m_Enabled: 0
